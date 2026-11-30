@@ -30,6 +30,37 @@ GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash"]
 LOW_POOL_THRESHOLD = 10   # ask Gemini for more when fewer unused topics remain
 GEMINI_BATCH_SIZE = 40
 
+
+# Curiosity-gap rewriter: turns a plain topic into a scroll-stopping hook.
+# Applied to every topic (from pool, Gemini, or offline) right before it is
+# written to topics.json. This is the highest-leverage CTR/retention lever
+# available for free: it front-loads mystery without inventing facts.
+def _make_curious(topic: str) -> str:
+    """Wrap a plain topic in a curiosity-gap phrasing (a question or bold
+    claim that stops the scroll). Never invents facts -- just reframes."""
+    t = str(topic).strip().rstrip("?.")
+    lower = t.lower()
+    if lower.startswith(("why", "how", "what", "which")) or "?" in lower:
+        # Already a question: punch it up with an urgency/mystery opener.
+        openers = [
+            "The real reason {} will surprise you",
+            "The surprising truth about {}",
+            "Nobody tells you this about {}",
+            "The science behind {} is wild",
+        ]
+        return random.choice(openers).format(t) + "?"
+    # Statement topic -> curiosity question.
+    openers = [
+        "What actually happens when {}? The answer is wild",
+        "The hidden science of {} will blow your mind",
+        "Why {} is weirder than you think",
+    ]
+    return random.choice(openers).format(t.lower()) + "."
+
+def choose_curious_topic(raw_topics):
+    """Pick one topic, make it scroll-stopping, and record it as used."""
+    ...
+
 FALLBACK_TOPICS = [
     "Why is the sky blue",
     "How do vaccines actually work",
