@@ -45,12 +45,32 @@ def get_authenticated_service():
 
     return build("youtube", "v3", credentials=creds)
 
+
+def _topic_tags(topic: str, limit: int = 6) -> list:
+    """Build search tags from the actual topic/title instead of hardcoded
+    generic ones -- this is what gets a Short surfaced in YouTube search."""
+    import re
+    stop = {"the","a","an","and","or","of","to","in","on","for","with","is","are","was","were",
+            "at","from","by","how","why","what","do","does","it","its","this","that","you","your",
+            "actually","really","just","about","when","can","we","our","they","them","there"}
+    words = re.findall(r"[A-Za-z0-9]+", topic)
+    out, seen = [], set()
+    for w in words:
+        lw = w.lower()
+        if lw in stop or lw in seen or len(w) < 3:
+            continue
+        seen.add(lw)
+        out.append(lw)
+        if len(out) >= limit:
+            break
+    return out + ["science", "explained", "shorts"]
+
 def upload_video(youtube, video_path, thumbnail_path, title, description):
     body = {
         "snippet": {
             "title": title[:100],
             "description": description,
-            "tags": ["facts", "shorts", "didyouknow"],
+                        "tags": _topic_tags(script_data.get("source_topic", "") or script_data.get("title", "")),
             "categoryId": "27",  # Education
         },
         "status": {
