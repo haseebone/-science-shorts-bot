@@ -91,10 +91,11 @@ def assemble_video(clip_path: str, audio_path: str, srt_path: str,
         "-i", audio_path,
         "-t", str(duration),
         "-vf",
-        f"scale={config.VIDEO_WIDTH}:{config.VIDEO_HEIGHT}:force_original_aspect_ratio=increase,"
-        f"crop={config.VIDEO_WIDTH}:{config.VIDEO_HEIGHT},"
-        f"subtitles={srt_path}:force_style='FontName=Arial,FontSize=16,"
-        f"PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,BorderStyle=1,Outline=2,Alignment=2'",
+        f"scale={int(config.VIDEO_WIDTH*1.15)}:{int(config.VIDEO_HEIGHT*1.15)}:force_original_aspect_ratio=increase,"
+        f"crop={config.VIDEO_WIDTH}:{config.VIDEO_HEIGHT}:x='(iw-ow)*min(t/{duration:.2f},1)':y='(ih-oh)*0.25*min(t/{duration:.2f},1)',"
+        f"eq=saturation=1.15:contrast=1.05,"
+        f"subtitles={srt_path}:force_style='FontName=Arial,FontSize={config.CAPTION_FONT_SIZE},Bold=1,"
+        f"PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,BackColour=&H80000000&,BorderStyle=4,Outline=1,Shadow=0,Alignment=2,MarginV={config.CAPTION_MARGIN_V}'",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-c:a", "aac",
         "-shortest",
