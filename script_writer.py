@@ -28,7 +28,7 @@ GEMINI_URL = (
 BUFFER_FILE = "script_buffer.json"
 BUFFER_TARGET = 10
 PENDING_PARTS_FILE = "pending_parts.json"
-MAX_WORDS_PER_VIDEO = 190  # ~60-70s of speech — big topics get split into parts
+MAX_WORDS_PER_VIDEO = 110  # ~40-45s of speech — snappier = better completion
 PART_TITLE_SUFFIX = " | Part {n} of {total}"
 
 FALLBACK_INTRO = [
@@ -132,18 +132,19 @@ educational "Science Explained" channel targeting a USA audience. The topic/ques
 
 CRITICAL RULES:
 - The script MUST fully answer the question. Do NOT just pose it.
-- Length: 140-220 words, spoken at a relaxed pace. That is roughly 55 to 90 \
-seconds of video. Shorts can be up to 3 minutes, so you have room to \
-actually explain the answer properly.
+- Length: 85-115 words, spoken at a relaxed pace. That is roughly 32-45 \
+seconds of video — short enough to hold attention to the very end, long \
+enough to actually answer the question properly.
 - If the topic is naturally big, cover the most important, complete \
 explanation in one video — do not tease "part 2" inside the script.
 
 Write:
 1. A clear, curiosity-driven TITLE (under 60 characters, phrased as a question or \
 "How/Why X" statement)
-2. A VOICEOVER SCRIPT (spoken, friendly teacher tone, starts by posing the \
-question or hook, then ANSWERS it with the real science, ends with a clear \
-takeaway — NO jargon without explaining it)
+2. A VOICEOVER SCRIPT (spoken, friendly teacher tone, opens with a curiosity \
+hook in the FIRST sentence — a surprising fact, bold claim, or question, never \
+"have you ever wondered...", then ANSWERS it with the real science, ends with a \
+clear takeaway — NO jargon without explaining it)
 3. A short YouTube DESCRIPTION (1-2 sentences + 3 relevant hashtags)
 
 Respond ONLY in this exact JSON format, nothing else:
@@ -250,8 +251,8 @@ def make_batch_script_prompt(topics: list) -> str:
     """Ask Gemini for multiple scripts in ONE call (cheap, fewer requests)."""
     topic_list = "\n".join(f"- {t}" for t in topics)
     return (
-        "Write a 30-45 second YouTube Shorts explainer script for EACH of these "
-        "science topics. Use a friendly teacher tone, 70-100 words each, with a "
+        "Write a 30-40 second YouTube Shorts explainer script for EACH of these "
+        "science topics. Use a friendly teacher tone, 70-90 words each, with a "
         "clear hook and takeaway. Target audience: USA general audience.\n\n"
         "Topics:\n" + topic_list + "\n\n"
         "Respond ONLY with a JSON array of objects, one per topic, in the SAME "
