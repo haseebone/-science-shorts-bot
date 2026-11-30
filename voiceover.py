@@ -44,18 +44,49 @@ def gtts_voiceover(text):
         subprocess.run(["cp", raw, OUTPUT_FILE], check=True)
 
 
+
+def _add_music_bed(audio_path: str):
+    """Mux a quiet low-volume ambient pad under the voiceover so the video
+    never sounds dead-silent between sentences. Free (ffmpeg synthesized
+    tone, no licensing). Volume kept low enough to never fight the voice."""
+    import subprocess
+    try:
+        out = audio_path.rsplit(".", 1)[0] + "_bed.mp3"
+        # A soft warm drone: sine 220Hz + 330Hz, gentle tremolo, very low volume.
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "lavfi", "-i",
+             "sine=frequency=220:duration=999999", "-f", "lavfi", "-i",
+             "sine=frequency=330:duration=999999",
+             "-filter_complex",
+             "[0:a][1:a]amix=inputs=2:duration=first,tremolo=f=0.4:d=0.3,volume=0.045[a]",
+             "-map", "[a]", "-t", "999999", out],
+            check=True, capture_output=True,
+        )
+        # Mix music bed under voiceover.
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", audio_path, "-i", out,
+             "-filter_complex", "[1:a]volume=0.14[music];[0:a][music]amix=inputs=2:duration=first[aout]",
+             "-map", "[aout]", "-ac", "2", audio_path],
+            check=True, capture_output=True,
+        )
+        print("  [+] Added low-volume ambient music bed.")
+    except Exception as e:
+        print(f"  [!] Music bed skipped ({e})")
+
 def main():
     text = load_text()
     print("Generating voiceover...")
     try:
         asyncio.run(edge_voiceover(text))
         print("  [+] Voiceover made with edge-tts.")
+        _add_music_bed(OUTPUT_FILE)
         return
     except Exception as e:
         print(f"  [!] edge-tts failed: {e}")
         print("  [i] Switching to gTTS...")
     gtts_voiceover(text)
     print("  [+] Voiceover made with gTTS.")
+    _add_music_bed(OUTPUT_FILE)
 
 
 if __name__ == "__main__":
