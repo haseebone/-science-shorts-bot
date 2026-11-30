@@ -10,3 +10,8 @@ UPLOADS_PER_RUN = 1
 EDGE_TTS_VOICE = "en-US-JennyNeural"   # calm, clear voice — good fit for explainer content
 VIDEO_WIDTH = 1080
 VIDEO_HEIGHT = 1920
+
+# Caption appearance -- big, bold, boxed captions (the CapCut/TikTok look).
+# Small thin subtitles are a silent killer of watch time on Shorts.
+CAPTION_FONT_SIZE = 34
+CAPTION_MARGIN_V = 230
