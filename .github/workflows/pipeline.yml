@@ -68,5 +68,14 @@ jobs:
           if [ -f script_buffer.json ]; then git add script_buffer.json; fi
           if [ -f pending_parts.json ]; then git add pending_parts.json; fi
           git diff --cached --quiet || git commit -m "Update used topics list [skip ci]"
-          git pull --rebase origin ${{ github.ref_name }} || true
-          git push
+          # Robust against race-condition rebase conflicts (two runs editing the
+          # same state file). If the rebase conflicts, abort it and push the
+          # local state anyway -- a state file losing a few entries is harmless
+          # compared to failing the whole run after a successful upload.
+          if git pull --rebase origin ${{ github.ref_name }}; then
+            git push
+          else
+            echo "[state] rebase conflict detected -- aborting rebase and pushing local state"
+            git rebase --abort || true
+            git push origin ${{ github.ref_name }} || true
+          fi
