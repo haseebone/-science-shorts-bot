@@ -61,7 +61,7 @@ def fetch_stock_clip(query: str, out_path: str = "stock_clip.mp4"):
 def build_caption_srt(script_text: str, duration: float, out_path: str = "captions.srt"):
     """Split script into short caption chunks timed evenly across the audio."""
     words = script_text.split()
-    chunk_size = 6  # words per caption line
+    chunk_size = 3  # words per caption line -- 2-4 word chunks beat long lines on 30-90s Shorts
     chunks = [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
     per_chunk = duration / max(len(chunks), 1)
 
