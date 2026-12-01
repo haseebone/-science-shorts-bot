@@ -5,6 +5,7 @@ Reads the script text from script.json and saves the audio to OUTPUT_FILE.
 
 import asyncio
 import json
+import os
 import subprocess
 import sys
 
@@ -22,6 +23,20 @@ def load_text():
     print(f"Could not find the script text. Keys in script.json: {list(data.keys())}")
     sys.exit(1)
 
+
+
+
+def _piper_voiceover(text):
+    """Offline neural fallback (commercial-safe voice). Never depends on an API."""
+    import os
+    model = os.environ.get("PIPER_MODEL_PATH", "voices/en_US-libritts_r-medium.onnx")
+    result = subprocess.run(
+        ["piper", "--model", model, "--output_file", OUTPUT_FILE],
+        input=text, text=True, capture_output=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError("piper failed: " + result.stderr[:300])
+    print("  [+] Voiceover made with Piper (offline neural).")
 
 async def edge_voiceover(text):
     import edge_tts
@@ -81,6 +96,13 @@ def main():
         return
     except Exception as e:
         print(f"  [!] edge-tts failed: {e}")
+        print("  [i] Switching to Piper (offline neural)...")
+    try:
+        _piper_voiceover(text)
+        _add_music_bed(OUTPUT_FILE)
+        return
+    except Exception as e:
+        print(f"  [!] Piper failed: {e}")
         print("  [i] Switching to gTTS...")
     gtts_voiceover(text)
     print("  [+] Voiceover made with gTTS.")
