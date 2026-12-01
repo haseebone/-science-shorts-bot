@@ -5,3 +5,4 @@ Pillow
 google-auth
 google-auth-oauthlib
 google-api-python-client
+piper-tts
