@@ -31,10 +31,20 @@ jobs:
           python-version: "3.11"
 
       - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng piper
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
+
+      - name: Download Piper voice model (offline TTS fallback)
+        run: |
+          mkdir -p voices
+          if [ ! -f voices/en_US-libritts_r-medium.onnx ]; then
+            curl -L -o voices/en_US-libritts_r-medium.onnx \
+              https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx
+            curl -L -o voices/en_US-libritts_r-medium.onnx.json \
+              https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx.json
+          fi
 
       - name: Restore YouTube login token
         run: echo "${{ secrets.YT_TOKEN_PICKLE_B64 }}" | base64 -d > token.pickle
@@ -45,6 +55,7 @@ jobs:
       - name: Run full pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python3 run_pipeline.py
 
