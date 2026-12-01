@@ -13,5 +13,5 @@ VIDEO_HEIGHT = 1920
 
 # Caption appearance -- big, bold, boxed captions (the CapCut/TikTok look).
 # Small thin subtitles are a silent killer of watch time on Shorts.
-CAPTION_FONT_SIZE = 34
-CAPTION_MARGIN_V = 230
+CAPTION_FONT_SIZE = 46
+CAPTION_MARGIN_V = 460
