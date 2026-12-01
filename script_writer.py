@@ -113,7 +113,7 @@ def get_fallback_script(topic: str) -> dict:
         + f"So when you look at {subject}, you're seeing the outcome of those "
         f"forces working together — and now you know exactly why it happens. "
         + random.choice(FALLBACK_OUTRO)
-        + "Subscribe for a new science question answered every single day!"
+        + "So the next time someone asks you this question — you'll know the real answer. And if you want to see it again, hit replay."
     )
     description = (
         f"{title}. The real science, explained simply. "
@@ -144,7 +144,7 @@ Write:
 2. A VOICEOVER SCRIPT (spoken, friendly teacher tone, opens with a curiosity \
 hook in the FIRST sentence — a surprising fact, bold claim, or question, never \
 "have you ever wondered...", then ANSWERS it with the real science, ends with a \
-clear takeaway — NO jargon without explaining it)
+clear takeaway, and ENDS by looping back to the opening question/hook so the Short replays naturally — never end with a "subscribe/follow/like" line — NO jargon without explaining it)
 3. A short YouTube DESCRIPTION (1-2 sentences + 3 relevant hashtags)
 
 Respond ONLY in this exact JSON format, nothing else:
