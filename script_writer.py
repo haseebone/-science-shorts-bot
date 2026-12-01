@@ -198,29 +198,6 @@ def call_gemini(prompt: str) -> str:
         print(f"  [i] Moving on from {model}...")
     raise last_error
 
-def call_groq(prompt: str) -> str | None:
-    """Free fallback when Gemini is down/rate-limited (GroqCloud, 200K
-    tokens/day free, no card). Only used if GROQ_API_KEY is set."""
-    key = os.environ.get("GROQ_API_KEY")
-    if not key:
-        return None
-    try:
-        resp = requests.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": "Bearer " + key},
-            json={"model": "openai/gpt-oss-20b",
-                  "messages": [{"role": "user", "content": prompt}],
-                  "temperature": 0.8},
-            timeout=90,
-        )
-        if resp.status_code != 200:
-            print("  [!] Groq returned " + str(resp.status_code))
-            return None
-        return resp.json()["choices"][0]["message"]["content"]
-    except Exception as e:
-        print("  [!] Groq fallback failed: " + str(e))
-        return None
-
 def clean_json_response(text: str) -> dict:
     text = text.strip()
     if text.startswith("```"):
@@ -453,27 +430,7 @@ def main():
         print("  [+] Gemini made a script for today.")
     except Exception as e:
         print(f"\n  [!] Gemini unavailable after all retries: {e}")
-        print("  [!] Trying Groq (free fallback)...")
-        groq_raw = call_groq(prompt)
-        if groq_raw:
-            try:
-                result = clean_json_response(groq_raw)
-                result["used_fallback"] = True
-                result["source_topic"] = topic["topic"]
-                result["source_url"] = topic.get("url", "")
-                print("  [+] Groq made a script instead.")
-                parts = split_script_into_parts(result)
-                if len(parts) > 1:
-                    today = parts[0]
-                    save_pending_parts(parts[1:])
-                else:
-                    today = parts[0]
-                with open("script.json", "w") as f:
-                    json.dump(today, f, indent=2)
-                return
-            except Exception as ge:
-                print("  [!] Groq result parse failed: " + str(ge))
-        print("  [!] Trying the script reserve (buffer) first...\n")
+                print("  [!] Trying the script reserve (buffer) first...\n")
         result = pop_script_from_buffer(topic["topic"])
         if result is not None:
             result = dict(result)
