@@ -70,7 +70,7 @@ def upload_video(youtube, video_path, thumbnail_path, title, description):
         "snippet": {
             "title": title[:100],
             "description": description,
-                        "tags": _topic_tags(script_data.get("source_topic", "") or script_data.get("title", "")),
+            "tags": _topic_tags(title),
             "categoryId": "27",  # Education
         },
         "status": {
