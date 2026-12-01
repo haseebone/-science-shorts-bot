@@ -430,7 +430,7 @@ def main():
         print("  [+] Gemini made a script for today.")
     except Exception as e:
         print(f"\n  [!] Gemini unavailable after all retries: {e}")
-                print("  [!] Trying the script reserve (buffer) first...\n")
+        print("  [!] Trying the script reserve (buffer) first...\n")
         result = pop_script_from_buffer(topic["topic"])
         if result is not None:
             result = dict(result)
