@@ -1,12 +1,5 @@
 [
   {
-    "title": "How Electric Eels Produce Electricity",
-    "script": "Did you know electric eels are basically swimming batteries? They don't use wires, so how do they pack a 600-volt punch? Electric eels have thousands of special muscle cells called electrocytes stacked together inside their bodies. Normally, these cells keep a negative charge. But when the eel spots prey, its brain sends a quick nerve signal that opens channel gates in these cells. Sodium ions instantly rush inside, reversing the electrical charge. When thousands of electrocytes fire at the exact same moment, they create a massive electric current. It\u2019s nature\u2019s ultimate self-defense tool!",
-    "description": "Discover how electric eels generate hundreds of volts of bio-electricity without any wires!",
-    "used_fallback": false,
-    "source_topic": "How do electric eels generate electricity"
-  },
-  {
     "title": "How Noise-Canceling Headphones Work",
     "script": "Ever wonder how noise-canceling headphones make the outside world vanish? It\u2019s not magic; it\u2019s physics! Tiny external microphones on the headphones constantly listen to the background noise around you. Sound travels in invisible waves, with peaks and valleys. The headphones\u2019 internal computer instantly analyzes that incoming noise wave and creates an inverted copy\u2014an 'anti-sound' wave\u2014where the peaks match the background noise's valleys. When these two opposing sound waves hit your ears simultaneously, they collide and cancel each other out completely. That destructive interference leaves you with pure, peaceful silence!",
     "description": "Learn the incredible physics of active noise cancellation and how anti-sound waves work.",
