@@ -1,12 +1,5 @@
 [
   {
-    "title": "How Smoke Detectors Catch Invisible Smoke",
-    "script": "How can a tiny smoke detector spot danger before you even see or smell it? Most household detectors use a clever trick involving radioisotopes. Inside, a tiny, safe piece of radioactive material called Americium creates a steady flow of electrical current between two metal plates. When microscopic smoke particles enter the chamber, they disrupt this invisible current by attaching to the charged ions and slowing them down. The detector notices this sudden drop in electrical current and instantly sounds the loud alarm. It\u2019s a tiny, silent guardian watching over your home!",
-    "description": "Here is how household smoke detectors use physics and safe radioisotopes to keep you safe!",
-    "used_fallback": false,
-    "source_topic": "how do smoke detectors detect invisible smoke particles"
-  },
-  {
     "title": "Why Does Popcorn Pop?",
     "script": "Have you ever wondered what turns a hard kernel of corn into a fluffy movie snack? Inside every popcorn kernel lies a tiny droplet of water surrounded by dense starch and a tough outer shell. As you heat the kernel, that trapped water warms up and turns into superheated steam. Pressure builds higher and higher until the outer shell can't take it anymore. POP! The shell explodes, and the gelatinized starch instantly inflates into a soft white foam, cooling down in a fraction of a second into the delicious treat we love!",
     "description": "The secret science behind popcorn! Learn how heat and pressure turn kernels into delicious snacks.",
