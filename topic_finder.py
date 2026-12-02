@@ -343,7 +343,30 @@ def main():
         print("  [!] Every source is exhausted. Stopping WITHOUT a duplicate topic.")
         sys.exit(1)
 
-    chosen = random.choice(available)
+    # Curiosity scoring (Outlier-Radar style): prefer topics that read like a
+    # scroll-stopping question over flat statements. Rewards "why/how/what/",
+    # surprising words, and specific/odd subjects that stop the swipe.
+    def _curiosity_score(t):
+        tl = str(t).lower()
+        score = 0
+        for w in ("why", "how", "what", "which", "ever"):
+            if tl.startswith(w):
+                score += 6
+        for w in ("surprising", "weird", "strange", "secret", "actually", "never",
+                  "real reason", "hidden", "nobody", "impossible", "wild"):
+            if w in tl:
+                score += 4
+        for w in ("human", "animal", "ocean", "space", "brain", "body", "world",
+                  "black hole", "universe", "earth", "memory", "dream"):
+            if w in tl:
+                score += 2
+        # freshness bonus not applicable here; just pick the top-scoring, with
+        # a small random element so the channel doesn't repeat the same pattern.
+        return score + random.random() * 2
+
+    # pick the highest-curiosity unused topic (weighted random among the top 3)
+    top = sorted(available, key=_curiosity_score, reverse=True)[:3]
+    chosen = random.choice(top)
     record_used_topic(chosen)
 
     final_topics = [{"topic": chosen, "source": source, "upvotes": 0, "url": ""}]
