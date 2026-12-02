@@ -1,12 +1,5 @@
 [
   {
-    "title": "How Noise-Canceling Headphones Work",
-    "script": "Ever wonder how noise-canceling headphones make the outside world vanish? It\u2019s not magic; it\u2019s physics! Tiny external microphones on the headphones constantly listen to the background noise around you. Sound travels in invisible waves, with peaks and valleys. The headphones\u2019 internal computer instantly analyzes that incoming noise wave and creates an inverted copy\u2014an 'anti-sound' wave\u2014where the peaks match the background noise's valleys. When these two opposing sound waves hit your ears simultaneously, they collide and cancel each other out completely. That destructive interference leaves you with pure, peaceful silence!",
-    "description": "Learn the incredible physics of active noise cancellation and how anti-sound waves work.",
-    "used_fallback": false,
-    "source_topic": "how do noise-canceling headphones block out sound"
-  },
-  {
     "title": "How Smoke Detectors Catch Invisible Smoke",
     "script": "How can a tiny smoke detector spot danger before you even see or smell it? Most household detectors use a clever trick involving radioisotopes. Inside, a tiny, safe piece of radioactive material called Americium creates a steady flow of electrical current between two metal plates. When microscopic smoke particles enter the chamber, they disrupt this invisible current by attaching to the charged ions and slowing them down. The detector notices this sudden drop in electrical current and instantly sounds the loud alarm. It\u2019s a tiny, silent guardian watching over your home!",
     "description": "Here is how household smoke detectors use physics and safe radioisotopes to keep you safe!",
