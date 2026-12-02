@@ -54,5 +54,19 @@
     "description": "How do electric eels shock their prey with up to 800 volts? Let's break down the supercharged science! #science #nature #shorts",
     "used_fallback": false,
     "source_topic": "How do electric eels generate electricity"
+  },
+  {
+    "title": "How Noise-Canceling Headphones Work",
+    "script": "Ever wonder how your noise-canceling headphones create total silence on a noisy flight? It\u2019s not magic\u2014it\u2019s math! Sound travels in waves, just like ripples in water, with high peaks and low valleys. Active noise-canceling headphones have tiny built-in microphones that constantly listen to the background noise around you. Then, their internal computer instantly generates a brand-new sound wave that is the exact opposite\u2014a peak where the noise has a valley. When these two waves collide, they cancel each other out to zero. So you get pure, quiet music!",
+    "description": "Learn the simple physics behind active noise cancellation and destructive wave interference in this quick 30-second explainer!",
+    "used_fallback": false,
+    "source_topic": "how do noise-canceling headphones block out sound"
+  },
+  {
+    "title": "How Smoke Detectors See Invisible Smoke",
+    "script": "How does that little plastic disc on your ceiling spot a fire before you even see smoke? Inside most ionization smoke detectors is a tiny, harmless bit of radioactive material. This material knocks electrons off air molecules, creating a tiny, steady electric current inside a small sensing chamber. When tiny, invisible smoke particles drift inside, they grab onto those charged particles and interrupt the flow of electricity. The detector senses this sudden drop in current and instantly sounds the loud alarm! That's how invisible physics keeps your home safe every day.",
+    "description": "Discover how smoke detectors use electric currents and simple physics to detect invisible fire particles and keep your house safe.",
+    "used_fallback": false,
+    "source_topic": "how do smoke detectors detect invisible smoke particles"
   }
 ]
