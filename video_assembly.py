@@ -80,11 +80,54 @@ def build_caption_srt(script_text: str, duration: float, out_path: str = "captio
 
     return out_path
 
+def build_kinetic_ass(script_text: str, duration: float, out_path: str = "captions.ass"):
+    """Kinetic-lite .ass captions (word-pop highlight) for the Shorts look."""
+    words = script_text.split()
+    chunk_size = 3
+    chunks = [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
+    if not chunks:
+        chunks = [script_text]
+    per_chunk = duration / len(chunks)
+
+    header = (
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n"
+        "WrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: Kinetic,Arial,46,&H00FFFFFF,&H00000000,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,2.5,0,2,80,80,230,1\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+
+    def _ts(t):
+        hh = int(t // 3600); mm = int((t % 3600) // 60); ss = int(t % 60); cs = int((t - int(t)) * 100)
+        return f"{hh}:{mm:02d}:{ss:02d}.{cs:02d}"
+
+    events = []
+    for i, chunk in enumerate(chunks):
+        start = i * per_chunk
+        end = (i + 1) * per_chunk
+        ws = chunk.split()
+        active_idx = 1 if len(ws) > 1 else 0
+        parts = []
+        for j, w in enumerate(ws):
+            if j == active_idx:
+                parts.append(r"{\c&H00D9FF&\b1}" + w + r"{\c&H00FFFFFF&\b1}")
+            else:
+                parts.append(w)
+        events.append(f"Dialogue: 0,{_ts(start)},{_ts(end)},Kinetic,,0,0,0,,{' '.join(parts)}")
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header + "\n".join(events) + "\n")
+    return out_path
+
+
 def assemble_video(clip_path: str, audio_path: str, srt_path: str,
-                    out_path: str = "final_video.mp4"):
+                    out_path: str = "final_video.mp4", ass_path: str | None = None):
     """Loop/trim the stock clip to match audio length, burn in captions, add voiceover."""
     duration = get_audio_duration(audio_path)
 
+    # Kinetic-lite .ass captions take priority; fall back to .srt.
+    cap_path = ass_path if ass_path else srt_path
     cmd = [
         "ffmpeg", "-y",
         "-stream_loop", "-1", "-i", clip_path,   # loop clip if shorter than audio
@@ -94,7 +137,7 @@ def assemble_video(clip_path: str, audio_path: str, srt_path: str,
         f"scale={int(config.VIDEO_WIDTH*1.15)}:{int(config.VIDEO_HEIGHT*1.15)}:force_original_aspect_ratio=increase,"
         f"crop={config.VIDEO_WIDTH}:{config.VIDEO_HEIGHT}:x='(iw-ow)*min(t/{duration:.2f},1)':y='(ih-oh)*0.25*min(t/{duration:.2f},1)',"
         f"eq=saturation=1.15:contrast=1.05,"
-        f"subtitles={srt_path}:force_style='FontName=Arial,FontSize={config.CAPTION_FONT_SIZE},Bold=1,"
+        f"subtitles={cap_path}" if cap_path.endswith(".ass") else f"subtitles={cap_path}:force_style='FontName=Arial,FontSize={config.CAPTION_FONT_SIZE},Bold=1,"
         f"PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,BackColour=&H80000000&,BorderStyle=4,Outline=1,Shadow=0,Alignment=2,MarginV={config.CAPTION_MARGIN_V}'",
         "-map", "0:v:0", "-map", "1:a:0",
         "-c:v", "libx264", "-c:a", "aac",
@@ -119,9 +162,11 @@ def main():
 
     print("Building captions...")
     srt = build_caption_srt(script_text, duration)
+    ass = build_kinetic_ass(script_text, duration)
+    print("  [+] Built kinetic-lite .ass captions (word-pop highlight).")
 
     print("Assembling final video (this may take a minute)...")
-    assemble_video(clip, "voiceover.mp3", srt)
+    assemble_video(clip, "voiceover.mp3", srt, ass_path=ass)
 
     print("Done! Saved to final_video.mp4")
 
