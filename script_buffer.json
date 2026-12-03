@@ -1,12 +1,5 @@
 [
   {
-    "title": "Why Does Popcorn Pop?",
-    "script": "Have you ever wondered what turns a hard kernel of corn into a fluffy movie snack? Inside every popcorn kernel lies a tiny droplet of water surrounded by dense starch and a tough outer shell. As you heat the kernel, that trapped water warms up and turns into superheated steam. Pressure builds higher and higher until the outer shell can't take it anymore. POP! The shell explodes, and the gelatinized starch instantly inflates into a soft white foam, cooling down in a fraction of a second into the delicious treat we love!",
-    "description": "The secret science behind popcorn! Learn how heat and pressure turn kernels into delicious snacks.",
-    "used_fallback": false,
-    "source_topic": "Why does popcorn pop when heated"
-  },
-  {
     "title": "How Fireflies Glow Without Heat",
     "script": "Lightbulbs get hot when they shine, so why don't fireflies burn themselves up? Fireflies produce what scientists call 'cold light.' Inside their abdomen, fireflies combine a chemical called luciferin with oxygen, an enzyme named luciferase, and energy from their cells. This specific chemical reaction releases nearly 100% of its energy as visible light, wasting almost zero energy as heat. Regular lightbulbs lose most of their energy as heat, but fireflies are master engineers of efficient energy. They use these cool, glowing flashes to communicate and attract mates in the night sky!",
     "description": "Explore how fireflies produce cold light through bioluminescence without generating burning heat.",
